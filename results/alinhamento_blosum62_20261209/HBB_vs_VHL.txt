@@ -1,0 +1,37 @@
+Comparacao: HBB x VHL
+Matriz: BLOSUM62
+Modo: global
+Gap opening: -10
+Gap extension: -0.5
+
+proteina_1: HBB
+proteina_2: VHL
+acesso_1: NP_000509.1
+acesso_2: NP_000542.1
+comprimento_1: 147
+comprimento_2: 213
+pontuacao: 3.5
+identicos: 42
+pareados: 128
+colunas_totais: 232
+gaps_colunas: 104
+identidade_pareada: 32.8125
+identidade_total: 18.103448275862068
+cobertura1: 87.07482993197279
+cobertura2: 60.093896713615024
+
+target            0 MVHLT-------------------PEEKSAVTALWGKVNVDEVGGEALGR----------
+                  0 |....-------------------|||..............|.|.|.||.----------
+query             0 MPRRAENWDEAEVGAEEAGVEEYGPEEDGGEESGAEESGPEESGPEELGAEEEMEAGRPR
+
+target           31 -----------------------LLVVY--------------PWTQRFFES-------FG
+                 60 -----------------------.|.|.--------------|.|.|...|-------|.
+query            60 PVLRSVNSREPSQVIFCNRSPRVVLPVWLNFDGEPQPYPTLPPGTGRRIHSYRGHLWLFR
+
+target           47 DLSTPDAVMGN------PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSE--LHCDKLHV
+                120 |..|.|....|------|.....|.....----------|......||.|--|......|
+query           120 DAGTHDGLLVNQTELFVPSLNVDGQPIFA----------NITLPVYTLKERCLQVVRSLV
+
+target           99 DPENFRLLGNV--LVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKY--H 147
+                180 .|||.|.|..|--|...|..|------|.||......---.....||..--. 232
+query           170 KPENYRRLDIVRSLYEDLEDH------PNVQKDLERL---TQERIAHQRMGD 213

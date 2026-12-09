@@ -1,18 +1,17 @@
-from Bio import SeqIO
+﻿from Bio import SeqIO
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 import csv
-import os
+from pathlib import Path
 
 
 arquivos = {
-    "HBB": "data/HBB_NM_000518.5.gb",
-    "HBA1": "data/HBA1_NM_000558.5.gb",
-    "VHL": "data/VHL_NM_000551.3.gb"
+    "HBB": Path("data/HBB_NM_000518.5.gb"),
+    "HBA1": Path("data/HBA1_NM_000558.5.gb"),
+    "VHL": Path("data/VHL_NM_000551.4.gb")
 }
 
-os.makedirs("../resultados", exist_ok=True)
-
-arquivo_saida = "resultados/perfil_molecular.csv"
+arquivo_saida = Path("resultados/perfil_molecular.csv")
+arquivo_saida.parent.mkdir(parents=True, exist_ok=True)
 
 campos = [
     "Gene",
@@ -20,7 +19,6 @@ campos = [
     "Protein_ID",
     "Produto",
     "CDS_nt",
-    "RNA_nt",
     "Protein_aa",
     "Molecular_Weight_Da",
     "pI",
@@ -35,83 +33,110 @@ campos = [
     "Tyr"
 ]
 
-
 resultados = []
 
+for gene, caminho in arquivos.items():
 
-for gene, arquivo in arquivos.items():
+    registro = SeqIO.read(caminho, "genbank")
 
-    registro = SeqIO.read(arquivo, "genbank")
+    cds_features = [
+        feature for feature in registro.features
+        if feature.type == "CDS"
+    ]
 
-    transcript = registro.id
+    if len(cds_features) != 1:
+        raise ValueError(
+            f"{gene}: esperado exatamente 1 CDS; "
+            f"encontradas {len(cds_features)}."
+        )
 
-    for feature in registro.features:
+    feature = cds_features[0]
+    cds = feature.extract(registro.seq)
 
-        if feature.type == "CDS":
+    codon_start = int(
+        feature.qualifiers.get("codon_start", ["1"])[0]
+    )
 
-            cds = feature.extract(registro.seq)
+    transl_table = int(
+        feature.qualifiers.get("transl_table", ["1"])[0]
+    )
 
-            rna = str(cds).replace("T", "U")
+    anotacao = feature.qualifiers.get("translation", [""])[0]
+    anotacao = anotacao.rstrip("*")
 
-            proteina = feature.qualifiers.get(
-                "translation",
-                [str(cds.translate()).rstrip("*")]
-            )[0]
+    if not anotacao:
+        raise ValueError(
+            f"{gene}: tradução anotada não encontrada no GenBank."
+        )
 
-            # Remove o STOP caso esteja presente
-            proteina = proteina.rstrip("*")
+    traducao = str(
+        cds.translate(
+            table=transl_table,
+            cds=False
+        )
+    )
 
-            analise = ProteinAnalysis(proteina)
+    traducao = traducao[codon_start - 1:].rstrip("*")
 
-            protein_id = feature.qualifiers.get(
-                "protein_id",
-                ["Não informado"]
-            )[0]
+    if traducao != anotacao:
+        raise ValueError(
+            f"{gene}: a tradução computacional não corresponde "
+            "à tradução anotada no GenBank."
+        )
 
-            produto = feature.qualifiers.get(
-                "product",
-                ["Não informado"]
-            )[0]
+    proteina = anotacao
+    analise = ProteinAnalysis(proteina)
 
-            resultados.append({
-                "Gene": gene,
-                "Transcript": transcript,
-                "Protein_ID": protein_id,
-                "Produto": produto,
-                "CDS_nt": len(cds),
-                "RNA_nt": len(rna),
-                "Protein_aa": len(proteina),
-                "Molecular_Weight_Da": round(
-                    analise.molecular_weight(), 2
-                ),
-                "pI": round(
-                    analise.isoelectric_point(), 2
-                ),
-                "Aromaticity": round(
-                    analise.aromaticity(), 4
-                ),
-                "Instability_Index": round(
-                    analise.instability_index(), 2
-                ),
-                "GRAVY": round(
-                    analise.gravy(), 4
-                ),
-                "Cys": proteina.count("C"),
-                "His": proteina.count("H"),
-                "Gly": proteina.count("G"),
-                "Pro": proteina.count("P"),
-                "Trp": proteina.count("W"),
-                "Tyr": proteina.count("Y")
-            })
+    protein_id = feature.qualifiers.get(
+        "protein_id", ["Não informado"]
+    )[0]
 
-            break
+    produto = feature.qualifiers.get(
+        "product", ["Não informado"]
+    )[0]
+
+    resultados.append({
+        "Gene": gene,
+        "Transcript": registro.id,
+        "Protein_ID": protein_id,
+        "Produto": produto,
+        "CDS_nt": len(cds),
+        "Protein_aa": len(proteina),
+        "Molecular_Weight_Da": round(
+            analise.molecular_weight(), 2
+        ),
+        "pI": round(
+            analise.isoelectric_point(), 2
+        ),
+        "Aromaticity": round(
+            analise.aromaticity(), 4
+        ),
+        "Instability_Index": round(
+            analise.instability_index(), 2
+        ),
+        "GRAVY": round(
+            analise.gravy(), 4
+        ),
+        "Cys": proteina.count("C"),
+        "His": proteina.count("H"),
+        "Gly": proteina.count("G"),
+        "Pro": proteina.count("P"),
+        "Trp": proteina.count("W"),
+        "Tyr": proteina.count("Y")
+    })
+
+    print(
+        f"{gene} | {registro.id} | "
+        f"{protein_id} | {len(proteina)} aa | "
+        "Validação da tradução: OK"
+    )
 
 
 with open(
     arquivo_saida,
     "w",
     newline="",
-    encoding="utf-8"
+    encoding="utf-8-sig"
 ) as arquivo:
 
     escritor = csv.DictWriter(
@@ -123,16 +148,13 @@ with open(
     escritor.writerows(resultados)
 
 
-print("=" * 60)
+print("\n" + "=" * 60)
 print("CSV GERADO COM SUCESSO")
 print("=" * 60)
 
-print(f"\nArquivo:")
-print(arquivo_saida)
+print(f"\nArquivo: {arquivo_saida}")
+print(f"Número de genes analisados: {len(resultados)}")
 
-print(f"\nNúmero de genes analisados: {len(resultados)}")
-
-print("\nGenes:")
 for resultado in resultados:
     print(
         f"- {resultado['Gene']}: "

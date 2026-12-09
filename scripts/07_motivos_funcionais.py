@@ -1,31 +1,63 @@
-from Bio import SeqIO
+﻿from Bio import SeqIO
+from pathlib import Path
 import re
 
 
 arquivos = {
-    "HBB": "data/HBB_NM_000518.5.gb",
-    "HBA1": "data/HBA1_NM_000558.5.gb",
-    "VHL": "data/VHL_NM_000551.3.gb"
+    "HBB": Path("data/HBB_NM_000518.5.gb"),
+    "HBA1": Path("data/HBA1_NM_000558.5.gb"),
+    "VHL": Path("data/VHL_NM_000551.4.gb")
 }
 
-def procurar_bc_box(proteina):
-    """
-    BC-box:
-    [APST]-L-x3-C-x3-[AILV]
-    """
 
-    padrao = r"[APST]L...C...[AILV]"
+# Padrão exploratório compatível com BC-box:
+# [APST]-L-x3-C-x3-[AILV]
+PADRAO_BC_BOX = re.compile(r"[APST]L...C...[AILV]")
+
+
+def validar_traducao(feature, cds, gene):
+
+    codon_start = int(
+        feature.qualifiers.get("codon_start", ["1"])[0]
+    )
+
+    transl_table = int(
+        feature.qualifiers.get("transl_table", ["1"])[0]
+    )
+
+    anotacao = feature.qualifiers.get("translation", [""])[0]
+    anotacao = anotacao.rstrip("*")
+
+    if not anotacao:
+        raise ValueError(
+            f"{gene}: tradução anotada não encontrada."
+        )
+
+    traducao = str(
+        cds.translate(table=transl_table, cds=False)
+    )
+
+    traducao = traducao[codon_start - 1:].rstrip("*")
+
+    if traducao != anotacao:
+        raise ValueError(
+            f"{gene}: divergência entre tradução computacional "
+            "e anotação GenBank."
+        )
+
+    return anotacao
+
+
+def procurar_bc_box(proteina):
 
     encontrados = []
 
-    for resultado in re.finditer(padrao, proteina):
-        inicio = resultado.start() + 1
-        fim = resultado.end()
+    for resultado in PADRAO_BC_BOX.finditer(proteina):
 
         encontrados.append({
             "sequencia": resultado.group(),
-            "inicio": inicio,
-            "fim": fim
+            "inicio": resultado.start() + 1,
+            "fim": resultado.end()
         })
 
     return encontrados
@@ -33,106 +65,98 @@ def procurar_bc_box(proteina):
 
 def procurar_histidinas(proteina):
 
-    encontrados = []
-
-    for i, aa in enumerate(proteina):
-
-        if aa == "H":
-
-            encontrados.append(i + 1)
-
-    return encontrados
+    return [
+        i + 1
+        for i, aa in enumerate(proteina)
+        if aa == "H"
+    ]
 
 
 print("=" * 70)
-print("RASTREAMENTO DE MOTIVOS FUNCIONAIS")
+print("RASTREAMENTO EXPLORATÓRIO DE MOTIVOS PROTEICOS")
 print("=" * 70)
 
 
-for gene, arquivo in arquivos.items():
+for gene, caminho in arquivos.items():
 
-    registro = SeqIO.read(arquivo, "genbank")
+    registro = SeqIO.read(caminho, "genbank")
 
-    for feature in registro.features:
+    cds_features = [
+        feature for feature in registro.features
+        if feature.type == "CDS"
+    ]
 
-        if feature.type == "CDS":
+    if len(cds_features) != 1:
+        raise ValueError(
+            f"{gene}: esperado exatamente 1 CDS; "
+            f"encontradas {len(cds_features)}."
+        )
 
-            proteina = feature.qualifiers.get(
-                "translation",
-                [str(feature.extract(registro.seq).translate()).rstrip("*")]
-            )[0]
+    feature = cds_features[0]
+    cds = feature.extract(registro.seq)
 
-            proteina = proteina.rstrip("*")
+    proteina = validar_traducao(feature, cds, gene)
 
-            print("\n" + "=" * 70)
-            print(f"GENE: {gene}")
-            print("=" * 70)
+    print("\n" + "=" * 70)
+    print(f"GENE: {gene}")
+    print("=" * 70)
 
-            print(f"Proteína: {proteina}")
-            print(f"Tamanho: {len(proteina)} aa")
+    print(f"Transcrito: {registro.id}")
+    print(f"Proteína: {feature.qualifiers.get('protein_id', ['Não informado'])[0]}")
+    print(f"Tamanho: {len(proteina)} aa")
+    print("Validação da tradução: OK")
 
-            # --------------------------------------------------
-            # HBB
-            # --------------------------------------------------
+    if gene in ("HBB", "HBA1"):
 
-            if gene == "HBB":
+        histidinas = procurar_histidinas(proteina)
 
-                histidinas = procurar_histidinas(proteina)
+        print("\n--- ANÁLISE DE RESÍDUOS DE HISTIDINA ---")
+        print(f"Quantidade: {len(histidinas)}")
+        print(f"Posições: {histidinas}")
 
-                print("\n--- ASSINATURA FUNCIONAL ---")
-                print("Função: subunidade beta da hemoglobina")
-                print("Ligação: heme / oxigênio")
-                print(f"Resíduos de histidina encontrados: {histidinas}")
-                print("Status: assinatura compatível com proteína globina")
+        print(
+            "Interpretação: levantamento de resíduos de histidina "
+            "em proteínas da família das globinas."
+        )
 
-            # --------------------------------------------------
-            # HBA1
-            # --------------------------------------------------
+        print(
+            "Observação: a presença desses resíduos, isoladamente, "
+            "não comprova ligação ao heme."
+        )
 
-            elif gene == "HBA1":
+    elif gene == "VHL":
 
-                histidinas = procurar_histidinas(proteina)
+        bc_box = procurar_bc_box(proteina)
 
-                print("\n--- ASSINATURA FUNCIONAL ---")
-                print("Função: subunidade alfa da hemoglobina")
-                print("Ligação: heme / oxigênio")
-                print(f"Resíduos de histidina encontrados: {histidinas}")
-                print("Status: assinatura compatível com proteína globina")
+        print("\n--- BUSCA EXPLORATÓRIA DE BC-BOX ---")
 
-            # --------------------------------------------------
-            # VHL
-            # --------------------------------------------------
+        if bc_box:
 
-            elif gene == "VHL":
+            for motivo in bc_box:
 
-                bc_box = procurar_bc_box(proteina)
+                print(f"Sequência: {motivo['sequencia']}")
+                print(
+                    f"Posição: {motivo['inicio']}-{motivo['fim']}"
+                )
 
-                print("\n--- ASSINATURAS FUNCIONAIS ---")
+            print(
+                "Resultado: motivo compatível com o padrão "
+                "exploratório de BC-box."
+            )
 
-                if bc_box:
+        else:
 
-                    print("BC-box encontrado:")
+            print(
+                "Nenhum motivo compatível com o padrão "
+                "foi encontrado."
+            )
 
-                    for motivo in bc_box:
-
-                        print(
-                            f"  Sequência: {motivo['sequencia']}"
-                        )
-
-                        print(
-                            f"  Posição: "
-                            f"{motivo['inicio']}-{motivo['fim']}"
-                        )
-
-                else:
-
-                    print("BC-box não encontrado pelo padrão utilizado.")
-
-                print("\nDomínio funcional:")
-                print("Proteína VHL / domínio VHL")
-                print("Função: recrutamento de HIF para complexo E3 ubiquitina-ligase")
-
-            break
+        print("\n--- CONTEXTO FUNCIONAL ANOTADO ---")
+        print("Proteína: supressora tumoral von Hippel-Lindau.")
+        print(
+            "Contexto: participação no complexo E3 ubiquitina-ligase "
+            "relacionado à regulação de HIF."
+        )
 
 
 print("\n" + "=" * 70)
