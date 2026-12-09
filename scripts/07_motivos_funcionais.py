@@ -5,12 +5,12 @@ import re
 arquivos = {
     "HBB": "data/HBB_NM_000518.5.gb",
     "HBA1": "data/HBA1_NM_000558.5.gb",
-    "VHL": "data/VHL_NM_000551.3.gb"
+    "VHL": "data/VHL_NM_000551.4.gb"
 }
 
-def procurar_bc_box(proteina):
+def procurar_padrao_exploratorio(proteina):
     """
-    BC-box:
+    Padrao exploratorio:
     [APST]-L-x3-C-x3-[AILV]
     """
 
@@ -45,7 +45,7 @@ def procurar_histidinas(proteina):
 
 
 print("=" * 70)
-print("RASTREAMENTO DE MOTIVOS FUNCIONAIS")
+print("BUSCA EXPLORATORIA DE PADRAO DE SEQUENCIA")
 print("=" * 70)
 
 
@@ -105,13 +105,13 @@ for gene, arquivo in arquivos.items():
 
             elif gene == "VHL":
 
-                bc_box = procurar_bc_box(proteina)
+                bc_box = procurar_padrao_exploratorio(proteina)
 
                 print("\n--- ASSINATURAS FUNCIONAIS ---")
 
                 if bc_box:
 
-                    print("BC-box encontrado:")
+                    print("Correspondencia ao padrao regex encontrada:")
 
                     for motivo in bc_box:
 
@@ -126,11 +126,11 @@ for gene, arquivo in arquivos.items():
 
                 else:
 
-                    print("BC-box não encontrado pelo padrão utilizado.")
+                    print("Nenhuma correspondencia encontrada pelo padrao utilizado.")
 
-                print("\nDomínio funcional:")
-                print("Proteína VHL / domínio VHL")
-                print("Função: recrutamento de HIF para complexo E3 ubiquitina-ligase")
+                print("\nNota de interpretacao:")
+                print("A correspondencia de sequencia, isoladamente, nao confirma dominio ou funcao molecular.")
+                print("A anotacao biologica da proteina deve ser consultada em fontes de referencia independentes.")
 
             break
 
