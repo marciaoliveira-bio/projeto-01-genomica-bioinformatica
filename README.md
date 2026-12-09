@@ -15,6 +15,18 @@ O estudo foi aplicado a três proteínas humanas codificadas pelos genes **HBB, 
 
 O projeto tem caráter introdutório, descritivo e exploratório, com análises realizadas exclusivamente *in silico* a partir de sequências de referência.
 
+## Estado de sincronização do repositório
+
+**Atenção:** os resultados finais apresentados no manuscrito em preparação já utilizam a versão RefSeq **NM_000551.4 / NP_000542.1** para VHL e alinhamentos globais com **BLOSUM62**. Entretanto, alguns arquivos atualmente versionados neste repositório ainda pertencem a uma etapa anterior do projeto:
+
+- Os arquivos de VHL em `data/` ainda estão identificados como `NM_000551.3`.
+- O arquivo `resultados/perfil_molecular_final.csv` ainda registra `NM_000551.3` para VHL.
+- O script `scripts/09_validar_homologia.py` ainda utiliza pontuações simples de correspondência e divergência, e não reproduz os alinhamentos BLOSUM62 descritos no manuscrito.
+- A pasta `resultados/figuras/` contém atualmente quatro imagens; a figura do índice de instabilidade, embora gerada na execução local mais recente, ainda precisa ser adicionada ao repositório.
+- O arquivo final `resultados_blosum62.csv` e os arquivos individuais dos alinhamentos ainda precisam ser publicados na pasta de resultados.
+
+Portanto, **a versão pública atual do repositório ainda não reproduz integralmente os resultados finais do manuscrito**. Antes de utilizar as instruções de reprodução para replicar o artigo, será necessário sincronizar os registros de VHL, os scripts de alinhamento, as tabelas e as cinco figuras com a versão final do projeto. Esta observação é mantida para preservar a transparência e evitar que resultados de etapas diferentes sejam confundidos.
+
 ## Objetivos
 
 Desenvolver um fluxo computacional capaz de:
@@ -172,8 +184,8 @@ Entre os principais arquivos produzidos pelo pipeline estão:
 |---|---|
 | `perfil_molecular.csv` | Parâmetros físico-químicos |
 | `perfil_molecular_final.csv` | Resultados complementados com anotações e análises exploratórias |
-| `resultados_blosum62.csv` | Resultados comparativos dos alinhamentos |
-| Arquivos individuais de alinhamento | Representações dos alinhamentos pareados |
+| `resultados_blosum62.csv` | Resultados comparativos finais dos alinhamentos BLOSUM62 (arquivo ainda não publicado na versão atual do repositório) |
+| Arquivos individuais de alinhamento | Representações dos alinhamentos pareados (ainda não publicados na versão atual do repositório) |
 | Arquivos PNG | Visualizações dos parâmetros analisados |
 
 ## Tecnologias e ferramentas
@@ -207,15 +219,15 @@ projeto-01-genomica-bioinformatica/
 ├── resultados/
 │   ├── perfil_molecular.csv
 │   ├── perfil_molecular_final.csv
-│   ├── resultados_blosum62.csv
 │   ├── figuras/
-│   └── alinhamentos/
+│   ├── perfil_molecular.csv
+│   └── perfil_molecular_final.csv
 │
 ├── scripts/
 │   └── Scripts de processamento e análise
 │
 ├── validacao/
-│   └── Arquivos de validação
+│   └── validacao_final.txt
 │
 ├── .gitignore
 ├── README.md
