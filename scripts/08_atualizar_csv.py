@@ -21,7 +21,7 @@ motivos = {
 
     "VHL": {
         "Functional_Annotation": "Proteina VHL / regulacao de HIF",
-        "Functional_Motif": "TLKERCLQVV",
+        "Functional_Motif": "TLKERCLQVV (correspondencia ao padrao regex; funcao nao confirmada)",
         "Motif_Position": "157-166"
     }
 }
