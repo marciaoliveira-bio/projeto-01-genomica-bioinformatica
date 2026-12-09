@@ -30,6 +30,7 @@ comprimentos = [int(linha["Protein_aa"]) for linha in dados]
 pesos = [float(linha["Molecular_Weight_Da"]) for linha in dados]
 pis = [float(linha["pI"]) for linha in dados]
 gravys = [float(linha["GRAVY"]) for linha in dados]
+instabilidades = [float(linha["Instability_Index"]) for linha in dados]
 
 
 # ============================================================
@@ -202,8 +203,40 @@ plt.savefig(
 plt.close()
 
 
+
+
 # ============================================================
-# FINALIZAÇÃO
+# 5. INDICE DE INSTABILIDADE
+# ============================================================
+
+configurar_grafico(
+    "Indice de instabilidade das proteinas",
+    "Gene",
+    "Indice de instabilidade"
+)
+
+barras = plt.bar(genes, instabilidades)
+
+for barra, valor in zip(barras, instabilidades):
+    plt.text(
+        barra.get_x() + barra.get_width() / 2,
+        barra.get_height(),
+        f"{valor:.2f}",
+        ha="center",
+        va="bottom",
+        fontsize=9
+    )
+
+plt.savefig(
+    PASTA_FIGURAS / "indice_instabilidade.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+# ============================================================
+# FINALIZACAO
 # ============================================================
 
 print("Visualizações refinadas com sucesso.")
