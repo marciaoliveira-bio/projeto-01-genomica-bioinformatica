@@ -1,0 +1,30 @@
+
+========================================================================
+COMPARACAO: HBB x VHL
+========================================================================
+Score: 3.5
+Posicoes identicas: 42
+Posicoes pareadas: 128
+Total de colunas: 232
+Colunas com gap: 104
+Identidade nas posicoes pareadas: 32.8125%
+Identidade considerando todas as colunas: 18.1034%
+Cobertura de HBB: 87.0748%
+Cobertura de VHL: 60.0939%
+
+target            0 MVHLT-------------------PEEKSAVTALWGKVNVDEVGGEALGR----------
+                  0 |....-------------------|||..............|.|.|.||.----------
+query             0 MPRRAENWDEAEVGAEEAGVEEYGPEEDGGEESGAEESGPEESGPEELGAEEEMEAGRPR
+
+target           31 -----------------------LLVVY--------------PWTQRFFES-------FG
+                 60 -----------------------.|.|.--------------|.|.|...|-------|.
+query            60 PVLRSVNSREPSQVIFCNRSPRVVLPVWLNFDGEPQPYPTLPPGTGRRIHSYRGHLWLFR
+
+target           47 DLSTPDAVMGN------PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSE--LHCDKLHV
+                120 |..|.|....|------|.....|.....----------|......||.|--|......|
+query           120 DAGTHDGLLVNQTELFVPSLNVDGQPIFA----------NITLPVYTLKERCLQVVRSLV
+
+target           99 DPENFRLLGNV--LVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKY--H 147
+                180 .|||.|.|..|--|...|..|------|.||......---.....||..--. 232
+query           170 KPENYRRLDIVRSLYEDLEDH------PNVQKDLERL---TQERIAHQRMGD 213
+

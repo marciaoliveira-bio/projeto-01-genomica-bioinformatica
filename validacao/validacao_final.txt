@@ -1,60 +1,108 @@
-======================================================================
-VALIDAÇÃO POR ALINHAMENTO PROTEICO
-======================================================================
-
-METODOLOGIA
-----------------------------------------------------------------------
-Alinhamento: global
+VALIDACAO POR ALINHAMENTO GLOBAL DE PROTEINAS
+========================================================================
+Matriz de substituicao: BLOSUM62
+Penalidade de abertura de gap: -10.0
+Penalidade de extensao de gap: -0.5
 Algoritmo: PairwiseAligner (Biopython)
-Match score: 2
-Mismatch score: -1
-Gap opening: -2
-Gap extension: -0.5
-Identidade: posições idênticas / posições alinhadas × 100
-Cobertura: posições alinhadas / comprimento da sequência × 100
 
-HBB: 147 aa
+Identidade nas posicoes pareadas = identicas / posicoes pareadas x 100
+Identidade total = identicas / todas as colunas do alinhamento x 100
+Cobertura = posicoes pareadas / comprimento da sequencia x 100
+Colunas com gap = total de colunas - posicoes pareadas
 
-HBA1: 142 aa
+COMPRIMENTO DAS SEQUENCIAS
+------------------------------------------------------------------------
+HBB (NP_000509.1): 147 aa
+HBA1 (NP_000549.1): 142 aa
+VHL (NP_000542.1): 213 aa
 
-VHL: 213 aa
+========================================================================
+COMPARACAO: HBB x HBA1
+========================================================================
+Score: 292.5
+Posicoes identicas: 65
+Posicoes pareadas: 140
+Total de colunas: 149
+Colunas com gap: 9
+Identidade nas posicoes pareadas: 46.4286%
+Identidade considerando todas as colunas: 43.6242%
+Cobertura de HBB: 95.2381%
+Cobertura de HBA1: 98.5915%
 
-----------------------------------------------------------------------
-HBB × HBA1
-----------------------------------------------------------------------
-Tamanho HBB: 147 aa
-Tamanho HBA1: 142 aa
-Posições idênticas: 70
-Posições alinhadas: 132
-Identidade: 53.03%
-Cobertura HBB: 89.80%
-Cobertura HBA1: 92.96%
-Interpretação: comparação realizada por alinhamento global de sequências proteicas.
+target            0 MVHLTPEEKSAVTALWGKV--NVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGN
+                  0 ||-|.|..|..|.|.||||--...|.|.|||.|.....|.|...|..|-|||-----.|.
+query             0 MV-LSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHF-DLS-----HGS
 
-----------------------------------------------------------------------
-HBB × VHL
-----------------------------------------------------------------------
-Tamanho HBB: 147 aa
-Tamanho VHL: 213 aa
-Posições idênticas: 60
-Posições alinhadas: 114
-Identidade: 52.63%
-Cobertura HBB: 77.55%
-Cobertura VHL: 53.52%
-Interpretação: comparação realizada por alinhamento global de sequências proteicas.
+target           58 PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHH
+                 60 ..||.|||||..|.....||.|........||.||..||.|||.||.||...|...||.|
+query            53 AQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAH
 
-----------------------------------------------------------------------
-HBA1 × VHL
-----------------------------------------------------------------------
-Tamanho HBA1: 142 aa
-Tamanho VHL: 213 aa
-Posições idênticas: 57
-Posições alinhadas: 120
-Identidade: 47.50%
-Cobertura HBA1: 84.51%
-Cobertura VHL: 56.34%
-Interpretação: comparação realizada por alinhamento global de sequências proteicas.
+target          118 FGKEFTPPVQAAYQKVVAGVANALAHKYH 147
+                120 ...||||.|.|...|..|.|...|..||. 149
+query           113 LPAEFTPAVHASLDKFLASVSTVLTSKYR 142
 
-======================================================================
-VALIDAÇÃO CONCLUÍDA
-======================================================================
+
+========================================================================
+COMPARACAO: HBB x VHL
+========================================================================
+Score: 3.5
+Posicoes identicas: 42
+Posicoes pareadas: 128
+Total de colunas: 232
+Colunas com gap: 104
+Identidade nas posicoes pareadas: 32.8125%
+Identidade considerando todas as colunas: 18.1034%
+Cobertura de HBB: 87.0748%
+Cobertura de VHL: 60.0939%
+
+target            0 MVHLT-------------------PEEKSAVTALWGKVNVDEVGGEALGR----------
+                  0 |....-------------------|||..............|.|.|.||.----------
+query             0 MPRRAENWDEAEVGAEEAGVEEYGPEEDGGEESGAEESGPEESGPEELGAEEEMEAGRPR
+
+target           31 -----------------------LLVVY--------------PWTQRFFES-------FG
+                 60 -----------------------.|.|.--------------|.|.|...|-------|.
+query            60 PVLRSVNSREPSQVIFCNRSPRVVLPVWLNFDGEPQPYPTLPPGTGRRIHSYRGHLWLFR
+
+target           47 DLSTPDAVMGN------PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSE--LHCDKLHV
+                120 |..|.|....|------|.....|.....----------|......||.|--|......|
+query           120 DAGTHDGLLVNQTELFVPSLNVDGQPIFA----------NITLPVYTLKERCLQVVRSLV
+
+target           99 DPENFRLLGNV--LVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKY--H 147
+                180 .|||.|.|..|--|...|..|------|.||......---.....||..--. 232
+query           170 KPENYRRLDIVRSLYEDLEDH------PNVQKDLERL---TQERIAHQRMGD 213
+
+
+========================================================================
+COMPARACAO: HBA1 x VHL
+========================================================================
+Score: -14.0
+Posicoes identicas: 43
+Posicoes pareadas: 126
+Total de colunas: 229
+Colunas com gap: 103
+Identidade nas posicoes pareadas: 34.1270%
+Identidade considerando todas as colunas: 18.7773%
+Cobertura de HBA1: 88.7324%
+Cobertura de VHL: 59.1549%
+
+target            0 MVLSPADKTNVKAAW--GKVGA-HAG--EYGAE-----------------------ALER
+                  0 |---|....|----|--..|||-.||--|||.|-----------------------|.|.
+query             0 M---PRRAEN----WDEAEVGAEEAGVEEYGPEEDGGEESGAEESGPEESGPEELGAEEE
+
+target           32 MFLSFP--------------------TTKTYFP---HFD--------LSHGSAQ----VK
+                 60 |....|--------------------......|---.||--------|..|...----..
+query            53 MEAGRPRPVLRSVNSREPSQVIFCNRSPRVVLPVWLNFDGEPQPYPTLPPGTGRRIHSYR
+
+target           57 GHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVD----------PVNFKLLSHCLL
+                120 ||.....||.|.--------...|.....|....|.||----------||-..|...||.
+query           113 GHLWLFRDAGTH--------DGLLVNQTELFVPSLNVDGQPIFANITLPV-YTLKERCLQ
+
+target          107 VTLAAHLPAEFTP-----------AVHASLDKFLASVSTVLTSKYR--- 142
+                180 |......|.....-----------..|....|.|...........|--- 229
+query           164 VVRSLVKPENYRRLDIVRSLYEDLEDHPNVQKDLERLTQERIAHQRMGD 213
+
+
+========================================================================
+VALIDACAO CONCLUIDA
+CSV: C:\Users\olive\laboratorio_bioinformatica\projeto_01_genomica_bioinformatica\resultados\resultados_blosum62.csv
+Alinhamentos: C:\Users\olive\laboratorio_bioinformatica\projeto_01_genomica_bioinformatica\resultados\alinhamentos_blosum62

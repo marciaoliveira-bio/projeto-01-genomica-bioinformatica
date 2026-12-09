@@ -208,6 +208,7 @@ def main():
         }
         linhas_csv.append(linha)
 
+        inicio_comparacao = len(linhas_relatorio)
         linhas_relatorio.extend([
             "",
             "=" * 72,
@@ -236,7 +237,7 @@ def main():
             f"{gene1.lower()}_{gene2.lower()}_blosum62.txt"
         )
         arquivo_alinhamento.write_text(
-            "\n".join(linhas_relatorio[-14:]) + "\n",
+            "\n".join(linhas_relatorio[inicio_comparacao:]) + "\n",
             encoding="utf-8"
         )
 

@@ -1,0 +1,26 @@
+
+========================================================================
+COMPARACAO: HBB x HBA1
+========================================================================
+Score: 292.5
+Posicoes identicas: 65
+Posicoes pareadas: 140
+Total de colunas: 149
+Colunas com gap: 9
+Identidade nas posicoes pareadas: 46.4286%
+Identidade considerando todas as colunas: 43.6242%
+Cobertura de HBB: 95.2381%
+Cobertura de HBA1: 98.5915%
+
+target            0 MVHLTPEEKSAVTALWGKV--NVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGN
+                  0 ||-|.|..|..|.|.||||--...|.|.|||.|.....|.|...|..|-|||-----.|.
+query             0 MV-LSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHF-DLS-----HGS
+
+target           58 PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHH
+                 60 ..||.|||||..|.....||.|........||.||..||.|||.||.||...|...||.|
+query            53 AQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAH
+
+target          118 FGKEFTPPVQAAYQKVVAGVANALAHKYH 147
+                120 ...||||.|.|...|..|.|...|..||. 149
+query           113 LPAEFTPAVHASLDKFLASVSTVLTSKYR 142
+

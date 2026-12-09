@@ -1,0 +1,4 @@
+﻿comparacao,sequencia_1,acesso_proteina_1,comprimento_1_aa,sequencia_2,acesso_proteina_2,comprimento_2_aa,matriz,gap_abertura,gap_extensao,score,posicoes_identicas,posicoes_pareadas,total_colunas,colunas_com_gap,identidade_posicoes_pareadas_pct,identidade_total_colunas_pct,cobertura_seq1_pct,cobertura_seq2_pct
+HBB x HBA1,HBB,NP_000509.1,147,HBA1,NP_000549.1,142,BLOSUM62,-10.0,-0.5,292.5,65,140,149,9,46.4286,43.6242,95.2381,98.5915
+HBB x VHL,HBB,NP_000509.1,147,VHL,NP_000542.1,213,BLOSUM62,-10.0,-0.5,3.5,42,128,232,104,32.8125,18.1034,87.0748,60.0939
+HBA1 x VHL,HBA1,NP_000549.1,142,VHL,NP_000542.1,213,BLOSUM62,-10.0,-0.5,-14.0,43,126,229,103,34.127,18.7773,88.7324,59.1549
