@@ -17,15 +17,35 @@ O projeto tem caráter introdutório, descritivo e exploratório, com análises 
 
 ## Estado de sincronização do repositório
 
-**Atenção:** os resultados finais apresentados no manuscrito em preparação já utilizam a versão RefSeq **NM_000551.4 / NP_000542.1** para VHL e alinhamentos globais com **BLOSUM62**. Entretanto, alguns arquivos atualmente versionados neste repositório ainda pertencem a uma etapa anterior do projeto:
+Esta branch, sincronizacao-resultados-finais, reúne ajustes nos scripts para alinhar o processamento aos resultados finais do manuscrito. A sincronização dos dados e dos arquivos de saída ainda depende da execução local e da conferência dos resultados.
 
-- Os arquivos de VHL em `data/` ainda estão identificados como `NM_000551.3`.
-- O arquivo `resultados/perfil_molecular_final.csv` ainda registra `NM_000551.3` para VHL.
-- O script `scripts/09_validar_homologia.py` ainda utiliza pontuações simples de correspondência e divergência, e não reproduz os alinhamentos BLOSUM62 descritos no manuscrito.
-- A pasta `resultados/figuras/` contém atualmente quatro imagens; a figura do índice de instabilidade, embora gerada na execução local mais recente, ainda precisa ser adicionada ao repositório.
-- O arquivo final `resultados_blosum62.csv` e os arquivos individuais dos alinhamentos ainda precisam ser publicados na pasta de resultados.
+**Pendências antes de considerar a sincronização concluída:**
 
-Portanto, **a versão pública atual do repositório ainda não reproduz integralmente os resultados finais do manuscrito**. Antes de utilizar as instruções de reprodução para replicar o artigo, será necessário sincronizar os registros de VHL, os scripts de alinhamento, as tabelas e as cinco figuras com a versão final do projeto. Esta observação é mantida para preservar a transparência e evitar que resultados de etapas diferentes sejam confundidos.
+- Baixar e validar o registro RefSeq VHL NM_000551.4 / NP_000542.1. Os arquivos versionados originalmente ainda correspondem a NM_000551.3.
+- Regenerar resultados/perfil_molecular.csv e resultados/perfil_molecular_final.csv com os scripts atualizados.
+- Executar os alinhamentos BLOSUM62 e publicar resultados/resultados_blosum62.csv, o relatório e os três arquivos individuais.
+- Gerar e publicar a quinta figura, indice_instabilidade.png, junto das outras quatro.
+- Conferir os arquivos gerados antes de integrar esta branch à branch principal.
+
+Os scripts atualizados agora incluem validação da tradução da CDS, contagem dos aminoácidos selecionados, alinhamento global com BLOSUM62 e busca exploratória de padrão de sequência. A busca por TLKERCLQVV não é apresentada como comprovação de domínio, interação ou função molecular.
+
+## Sincronização local dos dados e resultados
+
+Na raiz do repositório, configure um e-mail para a consulta ao NCBI e execute os scripts abaixo no PowerShell:
+
+```powershell
+$env:NCBI_EMAIL = "seu_email@exemplo.com"
+python scripts\00_baixar_vhl_refseq.py
+python scripts\06_gerar_csv.py
+python scripts\07_motivos_funcionais.py
+python scripts\08_atualizar_csv.py
+python scripts\09_validar_homologia.py
+python scripts\10_visualizar_resultados.py
+```
+
+O script 00_baixar_vhl_refseq.py salva os arquivos GenBank e FASTA do acesso NM_000551.4 somente depois de conferir o acesso, a CDS de 642 nucleotídeos, a proteína NP_000542.1 e o comprimento proteico de 213 aminoácidos.
+
+Após a execução, confira os arquivos gerados e o resultado de git status. Só então adicione e envie os dados, tabelas, alinhamentos e figuras para esta branch.
 
 ## Objetivos
 
@@ -174,7 +194,7 @@ Arquivos gerados:
 - `indice_instabilidade.png`
 - `gravy.png`
 
-Os arquivos estão organizados no diretório de resultados gráficos do projeto.
+Os arquivos estão organizados no diretório resultados/figuras/. A quinta figura é gerada pelo script 10_visualizar_resultados.py.
 
 ## Organização dos resultados
 
@@ -219,9 +239,9 @@ projeto-01-genomica-bioinformatica/
 ├── resultados/
 │   ├── perfil_molecular.csv
 │   ├── perfil_molecular_final.csv
-│   ├── figuras/
-│   ├── perfil_molecular.csv
-│   └── perfil_molecular_final.csv
+│   ├── resultados_blosum62.csv
+│   ├── alinhamentos_blosum62/
+│   └── figuras/
 │
 ├── scripts/
 │   └── Scripts de processamento e análise
