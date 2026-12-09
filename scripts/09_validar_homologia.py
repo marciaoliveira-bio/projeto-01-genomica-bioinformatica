@@ -22,7 +22,7 @@ ARQUIVO_RELATORIO = VALIDACAO_DIR / "validacao_final.txt"
 ARQUIVOS = {
     "HBB": DATA_DIR / "HBB_NM_000518.5.gb",
     "HBA1": DATA_DIR / "HBA1_NM_000558.5.gb",
-    "VHL": DATA_DIR / "VHL_NM_000551.3.gb",
+    "VHL": DATA_DIR / "VHL_NM_000551.4.gb",
 }
 
 ACESSOS_PROTEICOS = {
