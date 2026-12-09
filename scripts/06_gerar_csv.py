@@ -7,7 +7,7 @@ import os
 arquivos = {
     "HBB": "data/HBB_NM_000518.5.gb",
     "HBA1": "data/HBA1_NM_000558.5.gb",
-    "VHL": "data/VHL_NM_000551.3.gb"
+    "VHL": "data/VHL_NM_000551.4.gb"
 }
 
 os.makedirs("../resultados", exist_ok=True)
